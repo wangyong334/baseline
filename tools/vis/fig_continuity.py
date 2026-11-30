@@ -58,7 +58,8 @@ def main():
     sd = os.path.join(args.vis, "sdnet_v5s37_coopw_s0")
     with open(os.path.join(sd, "meta.json")) as fh:
         meta = json.load(fh)
-    methods = {"EV-Sp-\nSegNet": ("prob", os.path.join(args.vis, "EV-Seg")), "PACT\n": ("prob", os.path.join(args.vis, "PACT")),
+    # two-line tick labels; method names break only at their own hyphen (11-28: was "EV-Sp-" / "SegNet")
+    methods = {"EV-\nSpSegNet": ("prob", os.path.join(args.vis, "EV-Seg")), "PACT\n": ("prob", os.path.join(args.vis, "PACT")),
                "Streaming\nSNN": ("prior", sd), "SDNet\n(ours)": ("final", sd)}
     colors = [PALETTE["red_2"], PALETTE["red_strong"], PALETTE["blue_secondary"], PALETTE["blue_main"]]
     res = continuity(args.data_root, methods, meta["recordings"], meta["tau"])
